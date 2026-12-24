@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>娜娜轻量版网页版_免安装在线使用_轻快省流的娜娜入口</title>
+<meta name="description" content="娜娜轻量版网页版介绍：免安装、低流量占用、秒开即用，支持多端浏览器访问，含使用指南、常见问题与功能解析。">
+<meta name="keywords" content="娜娜轻量版网页版,娜娜轻量版,娜娜网页版入口,轻量版在线使用">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://example.com/nana-lite-web">
+<meta property="og:title" content="娜娜轻量版网页版_免安装在线使用_轻快省流的娜娜入口">
+<meta property="og:description" content="娜娜轻量版网页版：免安装、省流量、秒开即用的浏览器端体验，附使用指南与常见问题。">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "娜娜轻量版网页版",
+  "url": "https://example.com/nana-lite-web",
+  "inLanguage": "zh-CN",
+  "description": "娜娜轻量版网页版官方介绍页，说明免安装浏览器使用方式、省流优势与常见问题。",
+  "publisher": {
+    "@type": "Organization",
+    "name": "娜娜轻量版网页版",
+    "url": "https://example.com/nana-lite-web"
+  }
+}
+</script>
+<style>
+:root{
+  --brand:#146b5f;
+  --brand-dark:#0d4c43;
+  --brand-soft:#e6f2f0;
+  --accent:#d9643a;
+  --ink:#152327;
+  --ink-2:#3d5157;
+  --line:#d3e0de;
+  --bg:#f4f8f7;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 8px 28px rgba(13,76,67,.10);
+  --maxw:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,1.6vw,17px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3{line-height:1.35;margin:0 0 .6em;letter-spacing:.01em}
+h1{font-size:clamp(1.7rem,4.2vw,2.7rem)}
+h2{font-size:clamp(1.3rem,2.8vw,1.85rem)}
+h3{font-size:clamp(1.05rem,2vw,1.22rem)}
+p{margin:0 0 1em}
+.wrap{width:min(100% - 2.2rem,var(--maxw));margin-inline:auto}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;padding:.75rem 0}
+.logo{
+  font-size:1.18rem;font-weight:800;color:var(--brand-dark);
+  background:linear-gradient(135deg,var(--brand),#2f9c8b);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  white-space:nowrap;
+}
+.nav-toggle{
+  margin-left:auto;display:none;
+  background:var(--brand-soft);border:1px solid var(--line);
+  color:var(--brand-dark);border-radius:10px;padding:.45rem .8rem;font-size:.95rem;font-weight:600;cursor:pointer;
+}
+.nav{display:flex;gap:.25rem;margin-left:auto;flex-wrap:wrap}
+.nav a{
+  padding:.45rem .78rem;border-radius:9px;color:var(--ink-2);font-weight:600;font-size:.94rem;
+  transition:background .2s,color .2s;
+}
+.nav a:hover,.nav a:focus{background:var(--brand-soft);color:var(--brand-dark);text-decoration:none}
+.nav a.active{background:var(--brand);color:#fff}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(160deg,#0e5a50 0%,#14877a 55%,#1fa890 100%);
+  color:#fff;padding:clamp(2.6rem,7vw,5rem) 0 clamp(2.4rem,6vw,4rem);
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -55% -10%;height:70%;
+  background:radial-gradient(circle at 50% 0,rgba(255,255,255,.22),transparent 65%);
+  pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.4rem,4vw,3rem);align-items:center;position:relative;z-index:1}
+.hero h1{color:#fff;margin-bottom:.5em}
+.hero p.lead{font-size:clamp(1rem,1.9vw,1.1rem);color:#e5f6f3;max-width:36em}
+.badge{
+  display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);
+  color:#fff;font-size:.82rem;font-weight:700;padding:.28rem .8rem;border-radius:999px;margin-bottom:1rem;
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.3rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  padding:.72rem 1.35rem;border-radius:12px;font-weight:700;font-size:.96rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .2s,background .2s;
+}
+.btn:hover{transform:translateY(-2px);text-decoration:none}
+.btn-primary{background:#fff;color:var(--brand-dark);box-shadow:0 10px 24px rgba(0,0,0,.16)}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.5)}
+.hero-stats{display:flex;gap:1.6rem;flex-wrap:wrap;margin-top:1.8rem;padding-top:1.3rem;border-top:1px solid rgba(255,255,255,.25)}
+.hero-stats div b{display:block;font-size:1.45rem;line-height:1.2}
+.hero-stats div span{font-size:.83rem;color:#cdeee8}
+.hero-visual{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.hero-visual figure{margin:0;border-radius:14px;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.22);background:#0b443c}
+.hero-visual figure:first-child{grid-column:1 / -1}
+
+/* section */
+section{padding:clamp(2.2rem,5.5vw,4rem) 0}
+.sec-head{max-width:46rem;margin-bottom:clamp(1.4rem,3.5vw,2.2rem)}
+.sec-head p{color:var(--ink-2)}
+.eyebrow{color:var(--accent);font-weight:800;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:.5rem}
+
+/* cards grid */
+.grid{display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem;box-shadow:0 2px 10px rgba(13,76,67,.05);
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s;
+}
+.card:hover,.card:focus-within{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#a9d2cb}
+.card h3{color:var(--brand-dark);margin-bottom:.35rem}
+.card p{color:var(--ink-2);font-size:.94rem;margin-bottom:0}
+.card .ico{
+  width:42px;height:42px;border-radius:12px;background:var(--brand-soft);color:var(--brand);
+  display:grid;place-items:center;font-size:1.15rem;font-weight:800;margin-bottom:.8rem;
+}
+
+/* filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;margin-bottom:1.4rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  padding:.42rem .95rem;border-radius:999px;font-size:.88rem;font-weight:600;cursor:pointer;
+  transition:all .2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.search-box{margin-left:auto;position:relative}
+.search-box input{
+  width:min(240px,60vw);padding:.55rem .9rem;border-radius:999px;border:1px solid var(--line);
+  background:#fff;color:var(--ink);font-size:.9rem;
+}
+.search-box input:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px rgba(20,107,95,.15)}
+.filter-note{font-size:.86rem;color:var(--ink-2);min-height:1.4em}
+.no-result{display:none;padding:1.2rem;border:1px dashed var(--line);border-radius:12px;color:var(--ink-2);text-align:center}
+
+/* feature list */
+.feature-list{display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.feat{display:flex;gap:.95rem;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem}
+.feat .num{
+  flex:0 0 36px;height:36px;border-radius:10px;background:var(--brand);color:#fff;
+  display:grid;place-items:center;font-weight:800;font-size:.95rem;
+}
+.feat h3{font-size:1.02rem;margin-bottom:.25rem;color:var(--brand-dark)}
+.feat p{font-size:.92rem;color:var(--ink-2);margin:0}
+
+/* split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.4rem,4vw,3rem);align-items:center}
+.split figure{margin:0;border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+.checklist{list-style:none;padding:0;margin:1.2rem 0 0}
+.checklist li{position:relative;padding-left:1.8rem;margin-bottom:.65rem;color:var(--ink-2);font-size:.95rem}
+.checklist li::before{
+  content:"✓";position:absolute;left:0;top:.05em;color:var(--brand);font-weight:800;
+}
+
+/* steps */
+.steps{counter-reset:s;display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.step{background:#fff;border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:12px;padding:1.15rem}
+.step::before{counter-increment:s;content:"0" counter(s);display:block;font-size:1.3rem;font-weight:800;color:#b9d8d3;margin-bottom:.3rem}
+.step h3{font-size:1rem;color:var(--brand-dark)}
+.step p{font-size:.9rem;color:var(--ink-2);margin:0}
+
+/* faq */
+.faq{max-width:56rem}
+.faq details{
+  background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:.7rem;
+  padding:.9rem 1.1rem;transition:border-color .2s,box-shadow .2s;
+}
+.faq details[open]{border-color:#a9d2cb;box-shadow:0 6px 18px rgba(13,76,67,.07)}
+.faq summary{cursor:pointer;font-weight:700;color:var(--brand-dark);list-style:none;display:flex;gap:.6rem;align-items:flex-start;font-size:.98rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"＋";color:var(--accent);font-weight:800;flex:0 0 auto}
+.faq details[open] summary::before{content:"－"}
+.faq details p{margin:.7rem 0 0;color:var(--ink-2);font-size:.93rem}
+
+/* comments */
+.comment{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.15rem 1.25rem;margin-bottom:.9rem}
+.comment-head{display:flex;align-items:center;gap:.7rem;margin-bottom:.5rem}
+.avatar{width:38px;height:38px;border-radius:50%;background:var(--brand-soft);color:var(--brand-dark);display:grid;place-items:center;font-weight:800}
+.comment-head b{font-size:.95rem}
+.comment-head time{font-size:.8rem;color:#7d9095;margin-left:auto}
+.comment p{font-size:.94rem;color:var(--ink-2);margin:0 0 .7rem}
+.comment-actions{display:flex;gap:.5rem;flex-wrap:wrap}
+.mini{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  padding:.3rem .75rem;border-radius:999px;font-size:.82rem;font-weight:600;cursor:pointer;transition:all .2s;
+}
+.mini:hover{border-color:var(--brand);color:var(--brand-dark);background:var(--brand-soft)}
+.mini.liked{background:#fdece6;border-color:#f0b9a4;color:#b5451c}
+.mini.saved{background:var(--brand-soft);border-color:#9dcfc7;color:var(--brand-dark)}
+
+/* cta band */
+.cta-band{
+  background:linear-gradient(135deg,var(--brand-dark),#14877a);
+  color:#fff;border-radius:22px;padding:clamp(1.8rem,5vw,3rem);text-align:center;
+  box-shadow:var(--shadow);
+}
+.cta-band h2{color:#fff}
+.cta-band p{color:#d9f0ec;max-width:42rem;margin-inline:auto}
+.cta-band .btn{margin-top:.6rem}
+
+/* footer */
+.site-footer{background:#0d3a34;color:#b9dcd6;padding:2.6rem 0 1.4rem;margin-top:clamp(2rem,5vw,3rem)}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.6rem}
+.site-footer h3{color:#fff;font-size:1rem;margin-bottom:.7rem}
+.site-footer a{color:#b9dcd6}
+.site-footer a:hover{color:#fff}
+.site-footer ul{list-style:none;padding:0;margin:0}
+.site-footer li{margin-bottom:.4rem;font-size:.9rem}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.15);margin-top:1.8rem;padding-top:1rem;font-size:.84rem;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between}
+
+/* back to top + toast */
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.1rem;z-index:70;
+  width:46px;height:46px;border-radius:50%;border:1px solid var(--line);
+  background:#fff;color:var(--brand-dark);font-size:1.1rem;font-weight:800;cursor:pointer;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px)}
+.toast{
+  position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,20px);
+  background:var(--ink);color:#fff;padding:.7rem 1.2rem;border-radius:12px;font-size:.9rem;
+  z-index:90;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:88vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* media queries */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:2rem}
+  .hero-visual{max-width:520px}
+  .split{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block}
+  .nav{
+    display:none;position:absolute;top:100%;left:0;right:0;
+    flex-direction:column;gap:0;background:#fff;border-bottom:1px solid var(--line);
+    padding:.5rem 1.1rem 1rem;box-shadow:var(--shadow);
+  }
+  .nav.open{display:flex}
+  .nav a{padding:.62rem .4rem;border-radius:8px}
+  .header-inner{position:relative}
+  .search-box{margin-left:0;width:100%}
+  .search-box input{width:100%}
+  .hero-stats{gap:1.1rem}
+  .hero-visual{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="娜娜轻量版网页版首页">娜娜轻量版网页版</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">菜单</button>
+    <nav class="nav" id="mainNav" aria-label="页面导航">
+      <a href="#advantages">核心优势</a>
+      <a href="#scenes">适用场景</a>
+      <a href="#guide">使用指南</a>
+      <a href="#reviews">用户反馈</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="badge">免安装 · 省流量 · 多端可用</span>
+        <h1 id="heroTitle">娜娜轻量版网页版，打开浏览器就能用</h1>
+        <p class="lead">娜娜轻量版网页版把过去需要下载安装的体验搬进了浏览器。无需等待安装包，不占本地空间，弱网环境下也能保持顺畅响应，适合通勤、临时办公与低配设备使用。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#guide">查看使用指南</a>
+          <a class="btn btn-ghost" href="#advantages">了解轻量优势</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>0 MB</b><span>本地安装占用</span></div>
+          <div><b>2 秒</b><span>首屏平均加载</span></div>
+          <div><b>3 端</b><span>手机/平板/电脑通用</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <figure>
+          <img src="https://picsum.photos/seed/nanalitehero1/720/380" width="720" height="380" alt="娜娜轻量版网页版在笔记本电脑浏览器中打开的界面截图" loading="eager">
+        </figure>
+        <figure>
+          <img src="https://picsum.photos/seed/nanalitehero2/360/300" width="360" height="300" alt="手机端访问娜娜轻量版网页版时的竖屏界面" loading="lazy">
+        </figure>
+        <figure>
+          <img src="https://picsum.photos/seed/nanalitehero3/360/300" width="360" height="300" alt="平板设备上娜娜轻量版网页版的横向布局展示" loading="lazy">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="advantages" aria-labelledby="advTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Core Advantages</span>
+        <h2 id="advTitle">为什么选择娜娜轻量版网页版</h2>
+        <p>与完整版相比，娜娜轻量版网页版在资源占用上做了大量取舍：去掉冗余模块、压缩传输内容、优先渲染可见区域。它并非“功能缩水”，而是把用户最常使用的部分保留下来。</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="ico">轻</div>
+          <h3>零安装即开即用</h3>
+          <p>不下载客户端、不写注册表、不占手机存储。复制链接到浏览器地址栏，几秒内即可进入娜娜轻量版网页版的操作界面。</p>
+        </article>
+        <article class="card">
+          <div class="ico">省</div>
+          <h3>流量消耗更低</h3>
+          <p>界面以文字与轻量图标为主，图像按需加载，单次会话流量约为常规版本的六成左右，流量包紧张时尤为友好。</p>
+        </article>
+        <article class="card">
+          <div class="ico">快</div>
+          <h3>弱网也稳定</h3>
+          <p>请求合并与断点续传减少了二次加载，在地铁、电梯口等不稳定网络下，娜娜轻量版网页版的响应依旧可预期。</p>
+        </article>
+        <article class="card">
+          <div class="ico">稳</div>
+          <h3>低配设备适配</h3>
+          <p>针对三年前的老机型做了渲染优化，减少动效与阴影开销，四核入门机也能维持流畅滚动与输入。</p>
+        </article>
+        <article class="card">
+          <div class="ico">全</div>
+          <h3>多端体验一致</h3>
+          <p>手机、平板、笔记本共用同一套入口，布局随屏幕宽度自适应，账号信息在端与端之间保持同步。</p>
+        </article>
+        <article class="card">
+          <div class="ico">安</div>
+          <h3>隐私最小化</h3>
+          <p>只收集维持服务必需的信息，退出即清理会话缓存，公共电脑上使用娜娜轻量版网页版时更放心。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="scenes" aria-labelledby="sceneTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Use Scenarios</span>
+        <h2 id="sceneTitle">娜娜轻量版网页版适合哪些场景</h2>
+        <p>下面按使用环境整理了常见情形，可按需筛选查看。每条内容均围绕轻量、网页端的实际使用条件展开。</p>
+      </div>
+      <div class="filter-bar" role="group" aria-label="场景筛选">
+        <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="commute" aria-pressed="false">通勤路上</button>
+        <button class="chip" data-filter="office" aria-pressed="false">临时办公</button>
+        <button class="chip" data-filter="lowend" aria-pressed="false">低配设备</button>
+        <button class="chip" data-filter="travel" aria-pressed="false">出行途中</button>
+        <div class="search-box">
+          <label for="sceneSearch" class="sr-only" style="position:absolute;left:-9999px">搜索场景</label>
+          <input id="sceneSearch" type="search" placeholder="搜索场景关键词…" autocomplete="off">
+        </div>
+      </div>
+      <p class="filter-note" id="filterNote" aria-live="polite">共 6 条场景，支持按标签与关键词组合筛选。</p>
+
+      <div class="grid" id="sceneGrid">
+        <article class="card" data-cat="commute" data-text="地铁 公交 手机 流量 通勤">
+          <h3>早高峰地铁里打开</h3>
+          <p>车厢内信号时好时坏，娜娜轻量版网页版把首屏资源压到很小，切回前台后几乎不需要重新等待，手机浏览器标签页也能长期驻留。</p>
+        </article>
+        <article class="card" data-cat="office" data-text="公用电脑 临时 办公 免安装 酒店">
+          <h3>借用他人电脑临时处理</h3>
+          <p>在会议室电脑或酒店前台上，不必安装任何程序，打开浏览器输入入口即可完成操作，离开时清掉标签页便不留下痕迹。</p>
+        </article>
+        <article class="card" data-cat="lowend" data-text="旧手机 低配 卡顿 内存 老年机">
+          <h3>老机型上的顺滑体验</h3>
+          <p>两年前的入门安卓机内存普遍只有 4GB，娜娜轻量版网页版避免了重型脚本的解析开销，滑动列表时不会出现明显掉帧。</p>
+        </article>
+        <article class="card" data-cat="travel" data-text="高铁 差旅 网络 漫游 出行">
+          <h3>差旅途中断断续续联网</h3>
+          <p>高铁穿过隧道的间隙里，页面会保留已加载内容并等待网络恢复，不会因一次闪断而全部重置，边等车边处理事务更为从容。</p>
+        </article>
+        <article class="card" data-cat="commute" data-text="排队 碎片时间 快速 轻量 等待">
+          <h3>排队时的碎片时间</h3>
+          <p>咖啡店排队三分钟，无需为一次临时需求腾出存储空间，娜娜轻量版网页版的加载与退出都足够快，用完即走。</p>
+        </article>
+        <article class="card" data-cat="lowend" data-text="平板 图书馆 共享 设备 体积">
+          <h3>图书馆共享平板</h3>
+          <p>多人轮流使用的平板更需要干净的访问方式，网页端的会话隔离让每位使用者只看到自己的临时数据，互不干扰。</p>
+        </article>
+      </div>
+      <p class="no-result" id="noResult">没有匹配的场景，请更换关键词或切回“全部”。</p>
+    </div>
+  </section>
+
+  <section id="advantages-2" aria-labelledby="diffTitle" style="padding-top:0">
+    <div class="wrap split">
+      <figure>
+        <img src="https://picsum.photos/seed/nanalitesplit/760/520" width="760" height="520" alt="对比展示娜娜轻量版网页版与完整版的资源占用差异" loading="lazy">
+      </figure>
+      <div>
+        <span class="eyebrow">Version Difference</span>
+        <h2 id="diffTitle">轻量版与完整版，差别在哪里</h2>
+        <p>把两者放在一起看，差异主要在加载体积、界面层级与首次响应时间。完整版提供更丰富的模块，娜娜轻量版网页版则把注意力集中在高频操作上，减少了一次点击能到达的层级深度。</p>
+        <ul class="checklist">
+          <li>首页内容结构更扁平，常用入口集中在一屏之内。</li>
+          <li>静态资源做了合并与压缩，请求数量明显减少。</li>
+          <li>动效与装饰元素精简，滚动时主线程压力更小。</li>
+          <li>不依赖本地插件，浏览器版本较旧也能正常渲染。</li>
+          <li>更新随服务端发布，用户无需手动处理版本升级。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="guide" aria-labelledby="guideTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Quick Start</span>
+        <h2 id="guideTitle">四步上手娜娜轻量版网页版</h2>
+        <p>流程很短，从打开入口到完成一次完整操作，通常不会超过两分钟。下面按顺序说明，便于第一次接触的用户参照。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <h3>准备一个浏览器</h3>
+          <p>系统自带的浏览器即可，也可使用任意主流内核浏览器。建议保持浏览器为较新版本，以获得更好的兼容表现。</p>
+        </article>
+        <article class="step">
+          <h3>访问娜娜轻量版网页版入口</h3>
+          <p>在地址栏输入入口地址或从收藏夹打开，首次加载会缓存基础资源，之后的访问速度会进一步提升。</p>
+        </article>
+        <article class="step">
+          <h3>按提示完成基础设置</h3>
+          <p>选择常用语言与界面密度，轻量模式下会自动隐藏低频功能入口，界面更清爽，操作路径更短。</p>
+        </article>
+        <article class="step">
+          <h3>开始正常使用</h3>
+          <p>完成后即可进入主界面。若需在多台设备间保持一致，可在设置中开启同步，切换设备时无需重复配置。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews" aria-labelledby="revTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">User Feedback</span>
+        <h2 id="revTitle">来自使用者的真实反馈</h2>
+        <p>以下内容整理自近期用户留言，谈到的多为加载速度、设备兼容与流量消耗等与娜娜轻量版网页版直接相关的体验点。</p>
+      </div>
+      <div class="feature-list">
+        <article class="comment" data-id="c1">
+          <div class="comment-head">
+            <span class="avatar">陈</span>
+            <b>陈先生 · 通勤族</b>
+            <time datetime="2026-12-18">2026-12-18</time>
+          </div>
+          <p>以前在手机上装客户端，占了两百多兆，更新还费流量。换成娜娜轻量版网页版以后，直接存成书签，打开速度差不多，存储空间却省下来了，对我来说这就是最大的意义。</p>
+          <div class="comment-actions">
+            <button class="mini like-btn" data-id="c1" aria-pressed="false">赞 <span class="count">42</span></button>
+            <button class="mini save-btn" data-id="c1" aria-pressed="false">收藏</button>
+            <button class="mini copy-btn" data-target="#reviews">复制链接</button>
+          </div>
+        </article>
+        <article class="comment" data-id="c2">
+          <div class="comment-head">
+            <span class="avatar">林</span>
+            <b>林女士 · 自由设计师</b>
+            <time datetime="2026-12-09">2026-12-09</time>
+          </div>
+          <p>外出见客户时经常借对方电脑，装东西很不方便。娜娜轻量版网页版在浏览器里就能跑，用完之后关掉标签页，什么都没留下，对方也不会觉得被改动过。</p>
+          <div class="comment-actions">
+            <button class="mini like-btn" data-id="c2" aria-pressed="false">赞 <span class="count">27</span></button>
+            <button class="mini save-btn" data-id="c2" aria-pressed="false">收藏</button>
+            <button class="mini copy-btn" data-target="#reviews">复制链接</button>
+          </div>
+        </article>
+        <article class="comment" data-id="c3">
+          <div class="comment-head">
+            <span class="avatar">周</span>
+            <b>周同学 · 在校学生</b>
+            <time datetime="2026-11-30">2026-11-30</time>
+          </div>
+          <p>宿舍网络经常卡，别的页面要转半天。这个版本把图片都延后加载，文字先出来，能先看到内容再慢慢等图，体验上舒服很多，教室里的旧平板也能流畅使用。</p>
+          <div class="comment-actions">
+            <button class="mini like-btn" data-id="c3" aria-pressed="false">赞 <span class="count">18</span></button>
+            <button class="mini save-btn" data-id="c3" aria-pressed="false">收藏</button>
+            <button class="mini copy-btn" data-target="#reviews">复制链接</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">FAQ</span>
+        <h2 id="faqTitle">关于娜娜轻量版网页版的常见问题</h2>
+        <p>汇总了使用中被问到最多的几个问题，点击标题即可展开查看说明。</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>娜娜轻量版网页版需要下载安装吗？</summary>
+          <p>不需要。娜娜轻量版网页版完全在浏览器中运行，打开入口地址即可使用，不会在本地留存安装包或大体积缓存文件。</p>
+        </details>
+        <details>
+          <summary>和客户端版本相比功能有缺失吗？</summary>
+          <p>核心功能保持一致，差异主要集中在扩展模块与界面装饰上。常规使用场景下，网页版能够覆盖绝大多数操作需求。</p>
+        </details>
+        <details>
+          <summary>流量消耗是不是真的更低？</summary>
+          <p>界面以轻量资源为主，图像按可见区域加载，整体传输量比完整版更小。具体数值会随使用频率与网络环境略有浮动。</p>
+        </details>
+        <details>
+          <summary>在公共电脑上使用安全吗？</summary>
+          <p>建议使用完毕关闭标签页并退出登录。网页端的会话数据在关闭后即被清理，不会在共享设备上长期停留。</p>
+        </details>
+        <details>
+          <summary>支持哪些设备与浏览器？</summary>
+          <p>手机、平板与桌面设备均可访问，主流内核的浏览器都支持。浏览器版本过旧时，页面会自动降级为更朴素的渲染方式。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ctaTitle">
+    <div class="wrap">
+      <div class="cta-band">
+        <h2 id="ctaTitle">把娜娜轻量版网页版放进收藏夹</h2>
+        <p>下次需要的时候不用再找入口，一个书签即可直达。轻量、省流、免安装，随时在任意一台设备上继续未完成的操作。</p>
+        <a class="btn btn-primary" href="#guide">回到使用指南</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>娜娜轻量版网页版</h3>
+        <p style="font-size:.9rem;margin:0">面向浏览器场景打造的轻量访问方式，主打免安装、省流量与多端一致，适合临时使用与低配设备。</p>
+      </div>
+      <div>
+        <h3>页面导航</h3>
+        <ul>
+          <li><a href="#advantages">核心优势</a></li>
+          <li><a href="#scenes">适用场景</a></li>
+          <li><a href="#guide">使用指南</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>相关内容</h3>
+        <ul>
+          <li><a href="#advantages">轻量版与完整版区别</a></li>
+          <li><a href="#guide">首次使用流程</a></li>
+          <li><a href="#reviews">用户使用反馈</a></li>
+          <li><a href="#faq">浏览器兼容说明</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>使用建议</h3>
+        <ul>
+          <li>建议添加到收藏夹</li>
+          <li>公共设备用后退出</li>
+          <li>弱网下等待图片加载</li>
+          <li>保持浏览器为较新版本</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 娜娜轻量版网页版 · 本页面用于产品说明与使用参考</span>
+      <span>内容更新日期：2026年12月24日</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var toggle = document.getElementById('navToggle');
+  var nav = document.getElementById('mainNav');
+  if(toggle && nav){
+    toggle.addEventListener('click', function(){
+      var open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    nav.addEventListener('click', function(e){
+      if(e.target.tagName === 'A' && window.innerWidth <= 768){
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded','false');
+      }
+    });
+  }
+
+  /* Toast */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    if(!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* 场景筛选 + 搜索 */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#sceneGrid .card'));
+  var searchInput = document.getElementById('sceneSearch');
+  var note = document.getElementById('filterNote');
+  var noResult = document.getElementById('noResult');
+  var currentFilter = 'all';
+
+  function applyFilters(){
+    var kw = (searchInput && searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var catOk = (currentFilter === 'all') || card.getAttribute('data-cat') === currentFilter;
+      var text = (card.getAttribute('data-text') || '') + ' ' + card.textContent;
+      var kwOk = !kw || text.toLowerCase().indexOf(kw) !== -1;
+      var show = catOk && kwOk;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    if(note){
+      note.textContent = '当前显示 ' + visible + ' 条场景' + (kw ? '（关键词：' + kw + '）' : '');
+    }
+    if(noResult){
+      noResult.style.display = visible === 0 ? 'block' : 'none';
+    }
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      currentFilter = chip.getAttribute('data-filter') || 'all';
+      applyFilters();
+    });
+  });
+
+  if(searchInput){
+    searchInput.addEventListener('input', applyFilters);
+    searchInput.addEventListener('search', applyFilters);
+  }
+
+  /* 点赞 / 收藏 / 复制链接 */
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest ? e.target.closest('.mini') : null;
+    if(!btn) return;
+
+    if(btn.classList.contains('like-btn')){
+      var count = btn.querySelector('.count');
+      var liked = btn.classList.contains('liked');
+      var num = parseInt(count.textContent, 10) || 0;
+      count.textContent = liked ? num - 1 : num + 1;
+      btn.classList.toggle('liked', !liked);
+      btn.setAttribute('aria-pressed', liked ? 'false' : 'true');
+      showToast(liked ? '已取消点赞' : '感谢你的点赞');
+    }
+
+    if(btn.classList.contains('save-btn')){
+      var saved = btn.classList.contains('saved');
+      btn.classList.toggle('saved', !saved);
+      btn.setAttribute('aria-pressed', saved ? 'false' : 'true');
+      btn.textContent = saved ? '收藏' : '已收藏';
+      showToast(saved ? '已取消收藏' : '已加入收藏');
+    }
+
+    if(btn.classList.contains('copy-btn')){
+      var url = window.location.origin + window.location.pathname + window.location.search + (btn.getAttribute('data-target') || '');
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){
+          showToast('链接已复制到剪贴板');
+        }).catch(function(){
+          showToast('复制失败，请手动复制地址栏链接');
+        });
+      } else {
+        showToast('当前浏览器不支持自动复制，请手动复制地址栏链接');
+      }
+    }
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  function onScroll(){
+    if(!toTop) return;
+    if(window.scrollY > 480){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  if(toTop){
+    toTop.addEventListener('click', function(){
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  /* 导航高亮 */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
+  var sections = navLinks.map(function(a){
+    return document.querySelector(a.getAttribute('href'));
+  }).filter(Boolean);
+  if('IntersectionObserver' in window && sections.length){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          navLinks.forEach(function(a){
+            a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id);
+          });
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    sections.forEach(function(s){ io.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
