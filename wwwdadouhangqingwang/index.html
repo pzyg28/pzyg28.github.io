@@ -1,0 +1,779 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>www大豆行情网吧_大豆期货价格走势_豆粕现货资讯站</title>
+<meta name="description" content="www大豆行情网吧提供大豆期货价格走势、豆粕现货报价、进口大豆到港与压榨利润行情，每日更新产区收购与企业动态，助你把握豆市节奏。">
+<meta name="keywords" content="www大豆行情网吧,大豆行情,大豆期货价格,豆粕现货,大豆收购价格">
+<meta name="author" content="www大豆行情网吧">
+<meta property="og:title" content="www大豆行情网吧_大豆期货价格走势_豆粕现货资讯站">
+<meta property="og:description" content="每日大豆期货价格走势、豆粕现货报价与产区收购动态，一站看懂大豆行情。">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#12513f">
+<link rel="canonical" href="https://www.dadouhangqingwa.com/">
+<style>
+:root{
+  --brand:#12513f;
+  --brand-2:#1f7a5c;
+  --brand-3:#2fa27c;
+  --accent:#c9861f;
+  --ink:#16211d;
+  --ink-2:#3d4a45;
+  --line:#d6e2dc;
+  --bg:#f2f7f4;
+  --card:#ffffff;
+  --shadow:0 6px 24px rgba(18,81,63,.08);
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  line-height:1.75;font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-2);text-decoration:none}
+a:hover,a:focus{color:var(--accent);text-decoration:underline}
+:focus-visible{outline:3px solid var(--brand-3);outline-offset:3px;border-radius:6px}
+.container{width:min(1180px,92vw);margin:0 auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:99}
+.skip:focus{left:1rem;top:1rem}
+
+/* ===== 顶部信息条 ===== */
+.topbar{background:linear-gradient(90deg,var(--brand),var(--brand-2));color:#e9f6f0;font-size:.85rem}
+.topbar .container{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;align-items:center;justify-content:space-between;padding:.5rem 0}
+.ticker{display:flex;gap:1.2rem;flex-wrap:wrap;overflow:hidden}
+.ticker b{color:#ffe6b0;font-weight:600}
+
+/* ===== 页头与导航 ===== */
+header.site{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav-wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-size:1.15rem;font-weight:800;letter-spacing:.02em;color:var(--brand)}
+.logo:hover{text-decoration:none;color:var(--brand-2)}
+.logo-mark{width:2rem;height:2rem;border-radius:9px;background:linear-gradient(135deg,var(--brand-3),var(--brand));display:grid;place-items:center;color:#fff;font-size:.95rem;box-shadow:var(--shadow)}
+nav.main ul{display:flex;gap:.2rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav.main a{display:block;padding:.5rem .8rem;border-radius:9px;color:var(--ink-2);font-size:.94rem;font-weight:600}
+nav.main a:hover,nav.main a:focus{background:#e6f2ec;color:var(--brand);text-decoration:none}
+nav.main a.active{background:var(--brand);color:#fff}
+.nav-toggle{display:none;background:#fff;border:1px solid var(--line);border-radius:10px;padding:.45rem .7rem;font-size:1rem;color:var(--brand);cursor:pointer}
+
+/* ===== Hero ===== */
+.hero{position:relative;color:#fff;background:linear-gradient(135deg,#0f4436 0%,#1c6b53 55%,#2a8a6a 100%);overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background-image:url("https://images.unsplash.com/photo-1595428587049-4f2c8ba5b9cb?auto=format&fit=crop&w=1400&q=60");background-size:cover;background-position:center;opacity:.2;mix-blend-mode:luminosity}
+.hero .container{position:relative;z-index:2;display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;padding:clamp(2.4rem,6vw,4.5rem) 0}
+.hero h1{font-size:clamp(1.7rem,4vw,2.7rem);line-height:1.25;margin:0 0 1rem}
+.hero p{color:#dff0e8;font-size:clamp(.95rem,1.6vw,1.08rem);max-width:44ch;margin:0 0 1.6rem}
+.btn-row{display:flex;gap:.8rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.72rem 1.4rem;border-radius:999px;font-weight:700;font-size:.95rem;border:1px solid transparent;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+.btn-primary{background:#f0b93f;color:#2b1c00}
+.btn-primary:hover{background:#ffc95a;transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.18);text-decoration:none;color:#2b1c00}
+.btn-ghost{border-color:rgba(255,255,255,.6);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.14);text-decoration:none;color:#fff}
+
+.quote-card{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);border-radius:var(--radius);padding:1.2rem;backdrop-filter:blur(4px)}
+.quote-card h2{font-size:1rem;margin:0 0 .8rem;color:#ffe6b0;letter-spacing:.04em}
+.quote-list{list-style:none;margin:0;padding:0;font-size:.92rem}
+.quote-list li{display:flex;justify-content:space-between;gap:.6rem;padding:.42rem 0;border-bottom:1px dashed rgba(255,255,255,.22)}
+.quote-list li:last-child{border-bottom:none}
+.up{color:#ffd27a;font-weight:700}
+.down{color:#9fe6c8;font-weight:700}
+
+/* ===== 通用 section ===== */
+section{padding:clamp(2.2rem,5vw,4rem) 0}
+.sec-head{max-width:62ch;margin-bottom:1.8rem}
+.sec-head h2{font-size:clamp(1.35rem,2.6vw,1.9rem);margin:0 0 .6rem;color:var(--brand);position:relative;padding-left:.85rem}
+.sec-head h2::before{content:"";position:absolute;left:0;top:.35em;bottom:.35em;width:4px;border-radius:3px;background:linear-gradient(var(--brand-3),var(--accent))}
+.sec-head p{color:var(--ink-2);margin:0;font-size:.97rem}
+.band-white{background:var(--card)}
+
+/* ===== 卡片网格 ===== */
+.grid{display:grid;gap:1.2rem}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:transform .2s ease,box-shadow .2s ease}
+.card:hover,.card:focus-within{transform:translateY(-4px);box-shadow:0 14px 34px rgba(18,81,63,.15)}
+.card figure{margin:0;overflow:hidden}
+.card figure img{aspect-ratio:16/10;object-fit:cover;width:100%;transition:transform .35s ease}
+.card:hover figure img{transform:scale(1.05)}
+.card-body{padding:1.05rem 1.1rem 1.2rem}
+.card-body h3{font-size:1.06rem;margin:0 0 .5rem;line-height:1.45;color:var(--ink)}
+.card-body p{margin:0 0 .9rem;font-size:.92rem;color:var(--ink-2)}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;color:var(--brand);background:#e6f2ec;border-radius:999px;padding:.15rem .6rem;margin-right:.35rem}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:.6rem;font-size:.82rem;color:#6a7a74;border-top:1px dashed var(--line);padding-top:.7rem}
+.act{display:flex;gap:.5rem}
+.act button{background:#f1f7f4;border:1px solid var(--line);border-radius:999px;padding:.28rem .7rem;font-size:.8rem;color:var(--ink-2);cursor:pointer;transition:background .18s,color .18s}
+.act button:hover{background:#e0efe7;color:var(--brand)}
+.act button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+
+/* ===== 筛选 ===== */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.2rem}
+.chip{border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:999px;padding:.4rem 1rem;font-size:.88rem;cursor:pointer;transition:all .18s}
+.chip:hover{border-color:var(--brand-3);color:var(--brand)}
+.chip.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.search-box{display:flex;gap:.5rem;margin-left:auto}
+.search-box input{border:1px solid var(--line);background:#fff;border-radius:999px;padding:.45rem 1rem;font-size:.88rem;min-width:12rem}
+.search-box input:focus{outline:none;border-color:var(--brand-3);box-shadow:0 0 0 3px rgba(47,162,124,.18)}
+.empty{display:none;text-align:center;color:#6a7a74;padding:2rem 0;font-size:.94rem}
+
+/* ===== 数据表 ===== */
+.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+table.data{width:100%;border-collapse:collapse;font-size:.9rem;min-width:640px}
+table.data th,table.data td{padding:.7rem .9rem;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+table.data thead th{background:#e9f3ee;color:var(--brand);font-weight:700}
+table.data tbody tr:hover{background:#f6fbf8}
+table.data tbody tr:last-child td{border-bottom:none}
+
+/* ===== 双栏图文 ===== */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:1.8rem;align-items:center}
+.split img{border-radius:var(--radius);box-shadow:var(--shadow)}
+.check-list{list-style:none;padding:0;margin:1rem 0 0}
+.check-list li{position:relative;padding-left:1.7rem;margin-bottom:.55rem;font-size:.93rem;color:var(--ink-2)}
+.check-list li::before{content:"✓";position:absolute;left:0;top:0;color:var(--brand-3);font-weight:800}
+
+/* ===== 时间线 ===== */
+.timeline{list-style:none;margin:0;padding:0 0 0 1.5rem;border-left:2px solid var(--line)}
+.timeline li{position:relative;padding:0 0 1.3rem 1.2rem}
+.timeline li::before{content:"";position:absolute;left:-1.5rem;top:.55rem;width:.75rem;height:.75rem;border-radius:50%;background:var(--brand-3);border:2px solid #fff;box-shadow:0 0 0 2px var(--line)}
+.timeline time{display:block;font-size:.8rem;color:#6a7a74;letter-spacing:.03em}
+.timeline h3{font-size:1rem;margin:.1rem 0 .3rem}
+.timeline p{font-size:.9rem;color:var(--ink-2);margin:0}
+
+/* ===== FAQ ===== */
+.faq-item{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:.7rem;overflow:hidden}
+.faq-q{width:100%;text-align:left;background:#fff;border:none;padding:1rem 1.1rem;font-size:.97rem;font-weight:700;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center}
+.faq-q:hover{background:#f6fbf8}
+.faq-q .icon{flex:0 0 auto;transition:transform .22s ease;color:var(--brand-3);font-weight:800}
+.faq-item.open .faq-q .icon{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.1rem}
+.faq-a p{margin:0 0 1rem;font-size:.92rem;color:var(--ink-2)}
+.faq-item.open .faq-a{max-height:24rem}
+
+/* ===== 反馈与 toast ===== */
+.report-row{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-top:1rem}
+.btn-outline{background:#fff;border:1px solid var(--brand-3);color:var(--brand);border-radius:999px;padding:.6rem 1.2rem;font-weight:700;font-size:.9rem;cursor:pointer}
+.btn-outline:hover{background:#e6f2ec}
+.toast{position:fixed;left:50%;bottom:2rem;transform:translate(-50%,120%);background:var(--ink);color:#fff;padding:.7rem 1.3rem;border-radius:999px;font-size:.88rem;z-index:120;opacity:0;transition:all .3s ease;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.modal{position:fixed;inset:0;background:rgba(10,26,20,.55);display:none;align-items:center;justify-content:center;z-index:130;padding:1rem}
+.modal.show{display:flex}
+.modal-box{background:#fff;border-radius:16px;max-width:32rem;width:100%;padding:1.4rem;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.modal-box h3{margin:0 0 .6rem;color:var(--brand)}
+.modal-box p{font-size:.92rem;color:var(--ink-2);margin:0 0 1rem}
+.modal-box textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:.7rem;font-family:inherit;font-size:.9rem;resize:vertical;min-height:5rem}
+.modal-actions{display:flex;justify-content:flex-end;gap:.6rem;margin-top:1rem}
+
+/* ===== 页脚 ===== */
+footer.site{background:#0f3a2c;color:#cfe6dc;padding:2.6rem 0 1.4rem;margin-top:1rem}
+footer.site a{color:#a8dcc6}
+footer.site a:hover{color:#ffd27a}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.6rem}
+footer h4{color:#fff;font-size:.98rem;margin:0 0 .7rem}
+footer ul{list-style:none;margin:0;padding:0;font-size:.9rem;line-height:2}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.16);margin-top:1.8rem;padding-top:1rem;font-size:.82rem;display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;justify-content:space-between;color:#9dc2b2}
+
+/* ===== 回到顶部 ===== */
+.to-top{position:fixed;right:1.1rem;bottom:1.3rem;z-index:110;width:2.9rem;height:2.9rem;border-radius:50%;border:none;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;box-shadow:0 8px 22px rgba(18,81,63,.35);opacity:0;transform:translateY(14px);pointer-events:none;transition:all .25s ease}
+.to-top.show{opacity:1;transform:translateY(0);pointer-events:auto}
+.to-top:hover{background:var(--brand-2)}
+
+/* ===== 响应式 ===== */
+@media (max-width:1024px){
+  .hero .container{grid-template-columns:1fr;gap:1.6rem}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block}
+  nav.main{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);box-shadow:var(--shadow);padding:.6rem 4vw 1rem;display:none}
+  nav.main.open{display:block}
+  nav.main ul{flex-direction:column;gap:.15rem}
+  nav.main a{padding:.75rem .9rem}
+  .grid-3,.grid-2,.split{grid-template-columns:1fr}
+  .split{order:normal}
+  .search-box{margin-left:0;width:100%}
+  .search-box input{width:100%}
+  .filter-bar{gap:.45rem}
+  .foot-grid{grid-template-columns:1fr;gap:1.2rem}
+  .topbar .container{font-size:.78rem}
+  .ticker{gap:.7rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<div class="topbar" id="top">
+  <div class="container">
+    <div class="ticker" aria-label="大豆行情速览">
+      <span>大商所豆一主力 <b>3862</b> 元/吨 <span class="up">▲0.62%</span></span>
+      <span>豆粕现货均价 <b>3128</b> 元/吨 <span class="up">▲18</span></span>
+      <span>进口巴西大豆到港 <b>4270</b> 元/吨 <span class="down">▼9</span></span>
+    </div>
+    <span>数据更新时间：2026/12/24 09:30</span>
+  </div>
+</div>
+
+<header class="site">
+  <div class="container nav-wrap">
+    <a class="logo" href="#top">
+      <span class="logo-mark" aria-hidden="true">豆</span>
+      www大豆行情网吧
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 菜单</button>
+    <nav class="main" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a class="active" href="#top">首页</a></li>
+        <li><a href="#market">行情速递</a></li>
+        <li><a href="#prices">价格看板</a></li>
+        <li><a href="#analysis">深度解析</a></li>
+        <li><a href="#news">企业动态</a></li>
+        <li><a href="#faq">常见问答</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container">
+      <div>
+        <h1 id="hero-title">www大豆行情网吧：一站看清大豆行情与豆粕价格走势</h1>
+        <p>聚焦大豆期货价格、豆粕现货报价、产区收购价与进口到港成本，每日跟踪压榨利润与企业采购节奏，用可核对的数字与清晰的解读，帮种植户、贸易商与饲料厂把行情读明白。</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#prices">查看今日价格看板</a>
+          <a class="btn btn-ghost" href="#market">阅读行情速递</a>
+        </div>
+      </div>
+      <aside class="quote-card" aria-label="重点品种报价">
+        <h2>重点品种即时报价</h2>
+        <ul class="quote-list">
+          <li><span>黄大豆一号 主力合约</span><span class="up">3862 元/吨</span></li>
+          <li><span>豆粕 现货（华东）</span><span class="up">3128 元/吨</span></li>
+          <li><span>豆油 一级（华南）</span><span class="down">8170 元/吨</span></li>
+          <li><span>进口大豆 到港成本</span><span class="down">4270 元/吨</span></li>
+          <li><span>东北 产区毛粮收购</span><span class="up">2.31 元/斤</span></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section id="market" class="band-white" aria-labelledby="market-title">
+    <div class="container">
+      <div class="sec-head">
+        <h2 id="market-title">行情速递：今日大豆行情三条主线</h2>
+        <p>从国内产区收购、期货盘面到进口到港成本，三条线索交织决定了大豆行情的短期方向。下面是我们对当日盘面的梳理。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=60" alt="东北产区连片大豆田在秋季收获时分的黄色田垄" loading="lazy" width="900" height="562">
+          </figure>
+          <div class="card-body">
+            <span class="tag">产区</span><span class="tag">收购</span>
+            <h3>东北新豆集中上量，收购价小幅上移</h3>
+            <p>黑龙江、内蒙古等地油豆毛粮收购价格本周稳中走强，农户售粮节奏平稳，贸易商建库意愿有所回升，部分粮库开秤价较上周上调两到三分。</p>
+            <div class="meta">
+              <span>2026/12/24</span>
+              <div class="act">
+                <button type="button" aria-pressed="false" data-role="like">赞 <span data-count="12">12</span></button>
+                <button type="button" aria-pressed="false" data-role="fav">收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1610970881699-44a5587cabec?auto=format&fit=crop&w=900&q=60" alt="堆放在粮仓中的黄色大豆颗粒特写" loading="lazy" width="900" height="562">
+          </figure>
+          <div class="card-body">
+            <span class="tag">期货</span><span class="tag">价格走势</span>
+            <h3>豆一主力合约震荡偏强，持仓小幅回升</h3>
+            <p>盘面围绕区间上沿整理，成交温和放大。现货升水结构未改，近月合约表现相对抗跌，市场对远期进口成本的分歧仍然存在。</p>
+            <div class="meta">
+              <span>2026/12/23</span>
+              <div class="act">
+                <button type="button" aria-pressed="false" data-role="like">赞 <span data-count="8">8</span></button>
+                <button type="button" aria-pressed="false" data-role="fav">收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=900&q=60" alt="港口散货码头上正在卸载的进口大豆集装箱" loading="lazy" width="900" height="562">
+          </figure>
+          <div class="card-body">
+            <span class="tag">进口</span><span class="tag">豆粕现货</span>
+            <h3>进口料到港成本回落，压榨利润修复</h3>
+            <p>巴西、阿根廷贴水报价走弱，到港完税成本下降，油厂压榨利润由亏转盈，豆粕现货报价随之下调，饲料厂按需补库为主。</p>
+            <div class="meta">
+              <span>2026/12/22</span>
+              <div class="act">
+                <button type="button" aria-pressed="false" data-role="like">赞 <span data-count="15">15</span></button>
+                <button type="button" aria-pressed="false" data-role="fav">收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="prices" aria-labelledby="prices-title">
+    <div class="container">
+      <div class="sec-head">
+        <h2 id="prices-title">价格看板：主要产销区大豆与豆粕参考价</h2>
+        <p>下表汇总主要产区与销区的参考报价，单位统一，便于横向比较。点击上方筛选按钮可快速查看不同品类的价格。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="价格筛选">
+        <button class="chip active" type="button" data-filter="all">全部</button>
+        <button class="chip" type="button" data-filter="产区">产区收购</button>
+        <button class="chip" type="button" data-filter="港口">港口到港</button>
+        <button class="chip" type="button" data-filter="销区">销区现货</button>
+        <div class="search-box">
+          <label class="skip" for="priceSearch">搜索地区</label>
+          <input id="priceSearch" type="search" placeholder="搜索地区或品种，如“黑龙江”" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table class="data" id="priceTable">
+          <thead>
+            <tr>
+              <th scope="col">地区</th>
+              <th scope="col">品类</th>
+              <th scope="col">参考价</th>
+              <th scope="col">较上周</th>
+              <th scope="col">类型</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-type="产区"><td>黑龙江 绥化</td><td>黄大豆 毛粮</td><td>2.31 元/斤</td><td class="up">▲0.03</td><td>产区收购</td></tr>
+            <tr data-type="产区"><td>内蒙古 呼伦贝尔</td><td>黄大豆 蛋白豆</td><td>2.52 元/斤</td><td class="up">▲0.02</td><td>产区收购</td></tr>
+            <tr data-type="产区"><td>安徽 涡阳</td><td>黄大豆 净粮</td><td>2.68 元/斤</td><td class="down">▼0.01</td><td>产区收购</td></tr>
+            <tr data-type="港口"><td>山东 日照港</td><td>进口大豆 巴西</td><td>4270 元/吨</td><td class="down">▼9</td><td>港口到港</td></tr>
+            <tr data-type="港口"><td>江苏 张家港</td><td>进口大豆 阿根廷</td><td>4215 元/吨</td><td class="down">▼14</td><td>港口到港</td></tr>
+            <tr data-type="港口"><td>广东 南沙港</td><td>进口大豆 美湾</td><td>4340 元/吨</td><td class="up">▲6</td><td>港口到港</td></tr>
+            <tr data-type="销区"><td>广东 东莞</td><td>豆粕 43% 蛋白</td><td>3160 元/吨</td><td class="up">▲20</td><td>销区现货</td></tr>
+            <tr data-type="销区"><td>江苏 南通</td><td>豆粕 43% 蛋白</td><td>3110 元/吨</td><td class="up">▲15</td><td>销区现货</td></tr>
+            <tr data-type="销区"><td>河南 郑州</td><td>大豆油 一级</td><td>8190 元/吨</td><td class="down">▼30</td><td>销区现货</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="empty" id="emptyTip">没有找到匹配的地区或品种，换个关键词试试。</p>
+    </div>
+  </section>
+
+  <section id="analysis" class="band-white" aria-labelledby="analysis-title">
+    <div class="container">
+      <div class="sec-head">
+        <h2 id="analysis-title">深度解析：读懂大豆行情的四个关键变量</h2>
+        <p>大豆行情本质上是供需、成本、政策与情绪的叠加。把变量拆开看，再好的短期波动也不会让人失去判断框架。</p>
+      </div>
+      <div class="split">
+        <div>
+          <h3>供给端：产量与到港节奏</h3>
+          <p>国产大豆产量与品质分布直接影响产区收购价的底部位置；进口大豆的到港船期与卸货效率，则决定了油厂开机进度与豆粕现货的供应松紧。两者节奏一旦错位，现货就会给出明显的升贴水。</p>
+          <ul class="check-list">
+            <li>关注产区天气与收获进度，霜冻与积温决定蛋白含量</li>
+            <li>跟踪港口库存，库存高企往往压制豆粕现货</li>
+            <li>压榨利润是油厂开机意愿的先行指标</li>
+            <li>饲料厂补库周期决定豆粕需求的集中释放时点</li>
+          </ul>
+        </div>
+        <div>
+          <img src="https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?auto=format&fit=crop&w=1000&q=60" alt="农产品分析人员对照大豆期货价格走势图表讨论行情" loading="lazy" width="1000" height="667">
+        </div>
+      </div>
+
+      <div class="grid grid-2" style="margin-top:2rem">
+        <article class="card">
+          <div class="card-body">
+            <span class="tag">成本</span>
+            <h3>进口成本如何传导至豆粕价格</h3>
+            <p>海运费用、汇率与贴水报价共同构成到港成本。成本下行时，油厂倾向于适度让利出货以加速去库；成本上行时，豆粕现货的抗跌性往往更强，贸易商也更愿意持有库存。</p>
+            <div class="meta">
+              <span>2026/12/21</span>
+              <div class="act">
+                <button type="button" aria-pressed="false" data-role="like">赞 <span data-count="6">6</span></button>
+                <button type="button" aria-pressed="false" data-role="fav">收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body">
+            <span class="tag">需求</span>
+            <h3>饲料配方替代对大豆行情的扰动</h3>
+            <p>当玉米与小杂粮价格波动加大时，饲料企业会调整蛋白原料配比，从而阶段性改变豆粕采购节奏。这类替代效应通常不改变长期趋势，但会让月度需求数据出现波动。</p>
+            <div class="meta">
+              <span>2026/12/20</span>
+              <div class="act">
+                <button type="button" aria-pressed="false" data-role="like">赞 <span data-count="9">9</span></button>
+                <button type="button" aria-pressed="false" data-role="fav">收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="news" aria-labelledby="news-title">
+    <div class="container">
+      <div class="sec-head">
+        <h2 id="news-title">企业动态与市场资讯</h2>
+        <p>产业链上下游的最新动作，往往比价格数字更早透露方向。以下是近期值得关注的行业消息。</p>
+      </div>
+      <ol class="timeline">
+        <li>
+          <time datetime="2026-12-24">2026年12月24日</time>
+          <h3>多家油厂上调开机率，豆粕供应趋于宽松</h3>
+          <p>受压榨利润修复带动，华南与华东部分油厂恢复双线开机，预计下周豆粕日均产出增加。贸易商普遍认为现货报价短期仍有回调空间。</p>
+        </li>
+        <li>
+          <time datetime="2026-12-22">2026年12月22日</time>
+          <h3>产区贸易商建库意愿回升，大豆收购节奏加快</h3>
+          <p>东北贸易商反映农户惜售情绪减弱，基层粮源上量加快。部分企业在合同收购基础上，追加了蛋白豆采购量以锁定优质粮源。</p>
+        </li>
+        <li>
+          <time datetime="2026-12-19">2026年12月19日</time>
+          <h3>饲料集团发布年度蛋白原料采购计划</h3>
+          <p>多家饲料集团公布明年一季度的原料采购安排，豆粕以月度定价、分批到货为主，同时对替代蛋白原料保留一定比例弹性空间。</p>
+        </li>
+        <li>
+          <time datetime="2026-12-16">2026年12月16日</time>
+          <h3>进口船期延后，港口大豆库存阶段性下降</h3>
+          <p>受航线调度影响，部分船期后移，港口库存较前期回落。业内预计下旬到港量将恢复，对豆粕现货价格的支撑作用有限。</p>
+        </li>
+      </ol>
+
+      <div class="report-row">
+        <button class="btn-outline" type="button" id="copyLink">复制本页链接</button>
+        <button class="btn-outline" type="button" id="shareTip">分享给同行</button>
+        <button class="btn-outline" type="button" id="reportOpen">反馈行情线索</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="band-white" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="sec-head">
+        <h2 id="faq-title">常见问答：关于大豆行情的实用答疑</h2>
+        <p>整理自读者提问频率最高的问题，帮助初次关注大豆行情的朋友快速上手。</p>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>大豆行情网吧的数据多久更新一次？</span><span class="icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><p>价格看板与行情速递按交易日更新，通常在每个交易日上午开盘前后完成核对。遇到重要报告发布或盘面剧烈波动时，会临时补充说明与点评。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>国产大豆收购价和期货价格为什么经常不同步？</span><span class="icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><p>产区收购价受水分、蛋白含量、杂质与运费影响较大，且以现货成交为基础；期货价格反映的是标准化合约的预期。两者出现阶段性背离属于正常现象，需要结合品质升贴水一起看。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>豆粕现货报价应该如何对比不同油厂？</span><span class="icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><p>建议统一到同一蛋白含量与同一交货地口径，再比较成交价与提货周期。油厂报价通常附带提货时限与付款方式约束，把这些条件摊平后，价格才真正可比。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>普通种植户最值得关注哪几项指标？</span><span class="icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><p>优先看本地收购价与粮库开秤价，其次关注港口到港成本与压榨利润。前者决定卖粮时点，后者决定下游需求强弱，两者结合能帮助判断持粮的性价比。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>行情速递中的观点可以直接作为交易依据吗？</span><span class="icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><p>本页内容为行情梳理与信息整理，用于辅助理解市场环境，不构成投资建议。实际决策请结合自身成本、库存与风险承受能力综合判断。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <h4>www大豆行情网吧</h4>
+        <p style="font-size:.9rem;margin:0 0 .6rem">专注大豆与豆粕行情的信息整理平台，覆盖产区收购、港口到港、期货价格与压榨利润，每天用最短的时间交代清楚当日豆市脉络。</p>
+        <p style="font-size:.85rem;margin:0">内容仅供行业参考，不构成投资建议。</p>
+      </div>
+      <div>
+        <h4>栏目导航</h4>
+        <ul>
+          <li><a href="#market">行情速递</a></li>
+          <li><a href="#prices">价格看板</a></li>
+          <li><a href="#analysis">深度解析</a></li>
+          <li><a href="#news">企业动态</a></li>
+          <li><a href="#faq">常见问答</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>关注品种</h4>
+        <ul>
+          <li>黄大豆一号/二号</li>
+          <li>豆粕 43% 蛋白</li>
+          <li>一级大豆油</li>
+          <li>进口大豆到港</li>
+          <li>压榨利润测算</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 www大豆行情网吧 版权所有</span>
+      <span>最近更新：2026年12月24日</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到页面顶部">↑</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="reportModal" role="dialog" aria-modal="true" aria-labelledby="reportTitle">
+  <div class="modal-box">
+    <h3 id="reportTitle">反馈行情线索</h3>
+    <p>如果你掌握产区收购价、港口到港或油厂开机的第一手信息，欢迎在这里简述，我们会核对后用于后续行情更新。</p>
+    <label class="skip" for="reportText">线索内容</label>
+    <textarea id="reportText" placeholder="例如：黑龙江某收购点今日蛋白豆毛粮报价 2.52 元/斤，较昨日上调两分。"></textarea>
+    <div class="modal-actions">
+      <button class="btn-outline" type="button" id="reportCancel">取消</button>
+      <button class="btn btn-primary" type="button" id="reportSubmit">提交线索</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕ 关闭' : '☰ 菜单';
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰ 菜单';
+    }
+  });
+
+  /* 导航高亮 */
+  var navLinks = Array.prototype.slice.call(mainNav.querySelectorAll('a'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function syncNav(){
+    var pos = window.scrollY + 120;
+    var idx = 0;
+    sections.forEach(function(sec, i){
+      if(sec && sec.offsetTop <= pos) idx = i;
+    });
+    navLinks.forEach(function(a, i){ a.classList.toggle('active', i === idx); });
+  }
+  window.addEventListener('scroll', syncNav, {passive:true});
+
+  /* 点赞与收藏 */
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest('button[data-role]');
+    if(!btn) return;
+    var role = btn.getAttribute('data-role');
+    if(role === 'like'){
+      var num = btn.querySelector('[data-count]');
+      var on = btn.classList.toggle('on');
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      var base = parseInt(num.getAttribute('data-count'), 10);
+      num.textContent = on ? base + 1 : base;
+    } else if(role === 'fav'){
+      var favOn = btn.classList.toggle('on');
+      btn.setAttribute('aria-pressed', favOn ? 'true' : 'false');
+      btn.textContent = favOn ? '已收藏' : '收藏';
+      showToast(favOn ? '已加入收藏，稍后可在本机回看' : '已取消收藏');
+    }
+  });
+
+  /* 筛选 + 搜索 */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var rows = Array.prototype.slice.call(document.querySelectorAll('#priceTable tbody tr'));
+  var searchInput = document.getElementById('priceSearch');
+  var emptyTip = document.getElementById('emptyTip');
+  var currentFilter = 'all';
+
+  function applyFilter(){
+    var kw = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    rows.forEach(function(tr){
+      var typeOK = (currentFilter === 'all') || (tr.getAttribute('data-type') === currentFilter);
+      var textOK = !kw || tr.textContent.toLowerCase().indexOf(kw) > -1;
+      var show = typeOK && textOK;
+      tr.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyTip.style.display = visible === 0 ? 'block' : 'none';
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      currentFilter = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  /* FAQ 展开折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    q.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* Toast 提示 */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* 复制链接 */
+  document.getElementById('copyLink').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('页面链接已复制');
+      }).catch(function(){ showToast('复制失败，请手动复制地址栏链接'); });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('页面链接已复制'); }
+      catch(err){ showToast('复制失败，请手动复制地址栏链接'); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* 分享提示 */
+  document.getElementById('shareTip').addEventListener('click', function(){
+    showToast('可复制本页链接，分享给同行一起看大豆行情');
+  });
+
+  /* 线索反馈弹窗 */
+  var modal = document.getElementById('reportModal');
+  var reportText = document.getElementById('reportText');
+  document.getElementById('reportOpen').addEventListener('click', function(){
+    modal.classList.add('show');
+    reportText.focus();
+  });
+  document.getElementById('reportCancel').addEventListener('click', function(){
+    modal.classList.remove('show');
+  });
+  document.getElementById('reportSubmit').addEventListener('click', function(){
+    var val = reportText.value.trim();
+    if(val.length < 5){
+      showToast('请至少填写 5 个字，方便我们核对');
+      return;
+    }
+    modal.classList.remove('show');
+    reportText.value = '';
+    showToast('线索已收到，感谢你补充大豆行情信息');
+  });
+  modal.addEventListener('click', function(e){
+    if(e.target === modal) modal.classList.remove('show');
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && modal.classList.contains('show')) modal.classList.remove('show');
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 480);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  syncNav();
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://www.dadouhangqingwa.com/#website",
+      "name": "www大豆行情网吧",
+      "url": "https://www.dadouhangqingwa.com/",
+      "description": "提供大豆期货价格走势、豆粕现货报价、进口大豆到港与压榨利润行情的信息平台。",
+      "inLanguage": "zh-CN",
+      "dateModified": "2026-12-24",
+      "publisher": { "@id": "https://www.dadouhangqingwa.com/#org" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://www.dadouhangqingwa.com/#org",
+      "name": "www大豆行情网吧",
+      "url": "https://www.dadouhangqingwa.com/",
+      "description": "专注大豆行情与豆粕价格走势的信息整理与解读。"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.dadouhangqingwa.com/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "大豆行情网吧的数据多久更新一次？",
+          "acceptedAnswer": { "@type": "Answer", "text": "价格看板与行情速递按交易日更新，通常在每个交易日上午开盘前后完成核对。" }
+        },
+        {
+          "@type": "Question",
+          "name": "国产大豆收购价和期货价格为什么经常不同步？",
+          "acceptedAnswer": { "@type": "Answer", "text": "产区收购价受水分、蛋白含量、杂质与运费影响较大，期货价格反映标准化合约预期，阶段性背离属正常现象。" }
+        },
+        {
+          "@type": "Question",
+          "name": "豆粕现货报价应该如何对比不同油厂？",
+          "acceptedAnswer": { "@type": "Answer", "text": "建议统一到同一蛋白含量与同一交货地口径，再比较成交价与提货周期。" }
+        },
+        {
+          "@type": "Question",
+          "name": "普通种植户最值得关注哪几项指标？",
+          "acceptedAnswer": { "@type": "Answer", "text": "优先看本地收购价与粮库开秤价，其次关注港口到港成本与压榨利润。" }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>
