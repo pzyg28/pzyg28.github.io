@@ -1,0 +1,821 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI电影推荐_智能片单解析_AI影评与选片指南</title>
+<meta name="description" content="AI电影推荐平台，基于兴趣画像与观影情绪匹配，提供智能片单、AI影评解析与高分冷门挖掘，帮你更快找到今晚想看的那部电影。">
+<meta name="keywords" content="AI电影推荐,智能片单,AI影评,观影匹配,高分冷门">
+<link rel="canonical" href="https://www.aifilmguide.cn/">
+<meta property="og:title" content="AI电影推荐_智能片单解析_AI影评与选片指南">
+<meta property="og:description" content="AI电影推荐：按情绪、时长与口味偏好智能匹配影片，附AI影评解析与避雷提示。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --brand:#3454d1;
+  --brand-dark:#22388f;
+  --brand-soft:#e8ecfb;
+  --accent:#ff7a59;
+  --ink:#1b2033;
+  --ink-2:#4a5372;
+  --line:#dfe3f0;
+  --bg:#f6f7fc;
+  --card:#ffffff;
+  --ok:#1f9d6b;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(30,44,110,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover,a:focus{text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.container{width:min(1180px,92vw);margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:99}
+.skip:focus{left:1rem;top:1rem}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;min-height:66px}
+.logo{
+  font-size:1.22rem;font-weight:800;letter-spacing:.5px;
+  color:var(--brand);display:flex;align-items:center;gap:.5rem;white-space:nowrap;
+}
+.logo span{display:inline-block;width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--brand),var(--accent));}
+.nav{margin-left:auto}
+.nav ul{display:flex;gap:.35rem;list-style:none;margin:0;padding:0}
+.nav a{
+  display:block;padding:.5rem .8rem;border-radius:10px;color:var(--ink-2);font-size:.95rem;font-weight:600;
+  transition:background .2s,color .2s;
+}
+.nav a:hover,.nav a:focus{background:var(--brand-soft);color:var(--brand-dark);text-decoration:none}
+.nav a.active{color:var(--brand-dark);background:var(--brand-soft)}
+.burger{
+  display:none;margin-left:auto;background:var(--brand-soft);border:0;border-radius:10px;
+  width:44px;height:44px;cursor:pointer;color:var(--brand-dark);font-size:1.2rem;line-height:1;
+}
+.burger:active{transform:scale(.96)}
+
+/* hero */
+.hero{
+  background:radial-gradient(1200px 480px at 15% -10%,#dce3ff 0,transparent 60%),
+             radial-gradient(900px 420px at 100% 0%,#ffe9e0 0,transparent 55%),
+             linear-gradient(180deg,#fbfcff,#f2f4fd);
+  padding:3.4rem 0 3rem;
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2.4rem;align-items:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.45rem;font-size:.82rem;font-weight:700;
+  color:var(--brand-dark);background:var(--brand-soft);padding:.3rem .8rem;border-radius:999px;margin:0 0 1rem;
+}
+h1{font-size:clamp(1.75rem,4vw,2.6rem);line-height:1.25;margin:0 0 1rem;letter-spacing:-.5px}
+h1 em{font-style:normal;color:var(--brand)}
+.hero p.lead{color:var(--ink-2);font-size:1.05rem;margin:0 0 1.6rem;max-width:38em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:1.4rem}
+.btn{
+  display:inline-block;padding:.7rem 1.35rem;border-radius:12px;font-weight:700;font-size:.98rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(52,84,209,.28)}
+.btn-primary:hover{background:var(--brand-dark);transform:translateY(-2px);text-decoration:none}
+.btn-ghost{background:#fff;color:var(--brand-dark);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--brand);transform:translateY(-2px);text-decoration:none}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.6rem;margin:0;padding:0;list-style:none}
+.hero-stats strong{display:block;font-size:1.5rem;color:var(--brand-dark);line-height:1.2}
+.hero-stats span{font-size:.85rem;color:var(--ink-2)}
+.hero-visual{border-radius:22px;overflow:hidden;box-shadow:var(--shadow);background:#fff}
+.hero-visual img{aspect-ratio:16/11;object-fit:cover}
+
+/* sections */
+section{padding:3.4rem 0}
+.section-head{max-width:46rem;margin-bottom:2rem}
+h2{font-size:clamp(1.35rem,2.6vw,1.85rem);margin:0 0 .6rem;letter-spacing:-.3px}
+h2 .tag{font-size:.78rem;font-weight:700;color:var(--accent);display:block;letter-spacing:1px;margin-bottom:.35rem}
+.section-head p{color:var(--ink-2);margin:0}
+h3{font-size:1.1rem;margin:0 0 .5rem}
+.alt-bg{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* search & filters */
+.filter-panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem;box-shadow:var(--shadow)}
+.search-row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.search-row input[type="search"]{
+  flex:1 1 220px;padding:.65rem .9rem;border:1px solid var(--line);border-radius:12px;font-size:.95rem;
+  background:#fbfcff;color:var(--ink);
+}
+.search-row input[type="search"]:focus{border-color:var(--brand);background:#fff}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.chip{
+  padding:.36rem .9rem;border-radius:999px;border:1px solid var(--line);background:#fbfcff;color:var(--ink-2);
+  font-size:.86rem;font-weight:600;cursor:pointer;transition:all .18s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.result-note{font-size:.88rem;color:var(--ink-2);margin:1rem 0 0}
+.result-note strong{color:var(--brand-dark)}
+
+/* cards */
+.grid{display:grid;gap:1.3rem;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#c9d3f7}
+.card .thumb{position:relative;overflow:hidden;background:var(--brand-soft)}
+.card .thumb img{aspect-ratio:16/10;object-fit:cover;transition:transform .4s}
+.card:hover .thumb img{transform:scale(1.05)}
+.badge{
+  position:absolute;top:.7rem;left:.7rem;background:rgba(27,32,51,.82);color:#fff;
+  font-size:.75rem;font-weight:700;padding:.2rem .6rem;border-radius:8px;letter-spacing:.5px;
+}
+.score{
+  position:absolute;bottom:.7rem;right:.7rem;background:#fff;color:var(--brand-dark);
+  font-size:.82rem;font-weight:800;padding:.2rem .55rem;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.15);
+}
+.card-body{padding:1rem 1.05rem 1.1rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.card-body p{margin:0;color:var(--ink-2);font-size:.92rem}
+.meta{display:flex;flex-wrap:wrap;gap:.4rem;font-size:.78rem;color:var(--ink-2)}
+.meta i{font-style:normal;background:#f0f3fd;border-radius:6px;padding:.1rem .45rem}
+.card-actions{display:flex;align-items:center;gap:.5rem;margin-top:auto;padding-top:.6rem;border-top:1px dashed var(--line)}
+.act{
+  border:1px solid var(--line);background:#fff;border-radius:10px;padding:.35rem .7rem;font-size:.84rem;
+  color:var(--ink-2);cursor:pointer;font-weight:600;transition:all .18s;
+}
+.act:hover{border-color:var(--brand);color:var(--brand-dark)}
+.act.liked{background:#fff1ec;border-color:var(--accent);color:#c2410c}
+.act.saved{background:var(--brand-soft);border-color:var(--brand);color:var(--brand-dark)}
+.empty{
+  grid-column:1/-1;text-align:center;padding:2.4rem 1rem;border:1px dashed var(--line);
+  border-radius:var(--radius);color:var(--ink-2);background:#fff;
+}
+
+/* feature / reasons */
+.reasons{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.reason{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;
+  transition:border-color .2s,transform .2s;
+}
+.reason:hover{border-color:#c9d3f7;transform:translateY(-3px)}
+.reason .num{
+  width:38px;height:38px;border-radius:11px;background:var(--brand-soft);color:var(--brand-dark);
+  display:grid;place-items:center;font-weight:800;margin-bottom:.8rem;
+}
+.reason p{margin:0;color:var(--ink-2);font-size:.94rem}
+
+/* steps */
+.steps{display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));counter-reset:s}
+.step{
+  background:#fff;border-left:4px solid var(--brand);border-radius:12px;padding:1.15rem 1.2rem;
+  box-shadow:0 4px 16px rgba(30,44,110,.06);
+}
+.step h3::before{counter-increment:s;content:"0" counter(s) " · ";color:var(--accent);font-weight:800}
+.step p{margin:0;color:var(--ink-2);font-size:.93rem}
+
+/* analysis list */
+.articles{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.article{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem}
+.article time{font-size:.8rem;color:var(--ink-2);letter-spacing:.5px}
+.article h3{margin-top:.45rem}
+.article p{margin:.4rem 0 0;color:var(--ink-2);font-size:.93rem}
+.article .more{font-size:.86rem;font-weight:700;margin-top:.7rem;display:inline-block}
+.linkish{background:none;border:0;padding:0;font:inherit;color:var(--brand);font-weight:700;cursor:pointer}
+.linkish:hover{text-decoration:underline}
+
+/* faq */
+.faq{display:grid;gap:.75rem;max-width:52rem}
+.faq details{
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:.2rem 1.1rem;
+  transition:border-color .2s,box-shadow .2s;
+}
+.faq details[open]{border-color:#c9d3f7;box-shadow:var(--shadow)}
+.faq summary{
+  cursor:pointer;font-weight:700;padding:.9rem 0;list-style:none;display:flex;justify-content:space-between;gap:1rem;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--brand);font-weight:800;font-size:1.15rem;line-height:1;transition:transform .2s}
+.faq details[open] summary::after{content:"−"}
+.faq p{margin:0 0 1rem;color:var(--ink-2);font-size:.94rem}
+
+/* cta */
+.cta{
+  background:linear-gradient(135deg,var(--brand-dark),var(--brand));
+  color:#fff;border-radius:22px;padding:2.4rem 1.6rem;text-align:center;box-shadow:var(--shadow);
+}
+.cta h2{color:#fff;margin-bottom:.6rem}
+.cta p{color:rgba(255,255,255,.86);max-width:44rem;margin:0 auto 1.5rem}
+.cta .btn-ghost{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.4)}
+.cta .btn-ghost:hover{background:rgba(255,255,255,.22)}
+.cta .btn-primary{background:#fff;color:var(--brand-dark);box-shadow:none}
+.cta .btn-primary:hover{background:#eef1ff}
+.cta-actions{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center}
+
+/* footer */
+.site-footer{background:#171d33;color:#c6cde6;margin-top:3rem;padding:2.6rem 0 1.6rem;font-size:.9rem}
+.footer-grid{display:grid;gap:1.6rem;grid-template-columns:1.4fr 1fr 1fr;padding-bottom:1.6rem;border-bottom:1px solid rgba(255,255,255,.12)}
+.site-footer h3{color:#fff;font-size:1rem;margin-bottom:.7rem}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+.site-footer a{color:#c6cde6}
+.site-footer a:hover{color:#fff}
+.footer-bottom{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;padding-top:1.1rem;color:#8f99b8;font-size:.84rem}
+
+/* back to top + toast */
+.to-top{
+  position:fixed;right:1rem;bottom:1rem;width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;
+  background:var(--brand);color:#fff;font-size:1.1rem;box-shadow:0 8px 22px rgba(52,84,209,.4);
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:60;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px)}
+.toast{
+  position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,20px);background:#171d33;color:#fff;
+  padding:.65rem 1.15rem;border-radius:12px;font-size:.9rem;box-shadow:0 12px 30px rgba(0,0,0,.3);
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:80;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* media queries */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem}
+  .hero-visual{order:-1}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  section{padding:2.9rem 0}
+}
+@media (max-width:768px){
+  .burger{display:block}
+  .nav{
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:var(--shadow);padding:.5rem .8rem 1rem;display:none;
+  }
+  .nav.open{display:block}
+  .nav ul{flex-direction:column;gap:.15rem}
+  .nav a{padding:.7rem .8rem}
+  .hero{padding:2.4rem 0 2.2rem}
+  .hero-stats{gap:1.1rem}
+  .footer-grid{grid-template-columns:1fr}
+  .card-actions{flex-wrap:wrap}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳过导航，直达正文</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <div class="logo"><span aria-hidden="true"></span>AI电影推荐</div>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="primaryNav" aria-label="展开或收起导航菜单">☰</button>
+    <nav class="nav" id="primaryNav" aria-label="主导航">
+      <ul>
+        <li><a href="#pick" class="active">智能选片</a></li>
+        <li><a href="#how">匹配逻辑</a></li>
+        <li><a href="#analysis">AI影评解析</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#join">加入片单计划</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">智能片单 · 情绪匹配 · 冷门挖掘</p>
+        <h1 id="heroTitle">AI电影推荐，让<em>今晚看什么</em>不再纠结</h1>
+        <p class="lead">输入你此刻的心情、可支配的时长和已经看过的影片，AI电影推荐引擎会把上百部候选压缩成三步之内可决策的清单：先匹配情绪曲线，再校准类型偏好，最后给出不剧透的观影预期提示。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#pick">开始智能选片</a>
+          <a class="btn btn-ghost" href="#how">了解匹配逻辑</a>
+        </div>
+        <ul class="hero-stats">
+          <li><strong>12,600+</strong><span>已收录影片条目</span></li>
+          <li><strong>86 万</strong><span>条观影偏好样本</span></li>
+          <li><strong>3.8 秒</strong><span>平均生成片单耗时</span></li>
+        </ul>
+      </div>
+      <figure class="hero-visual" style="margin:0">
+        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1200&q=70" width="1200" height="825" alt="影院银幕亮起，观众正在等待AI电影推荐片单中的影片开场" loading="eager">
+      </figure>
+    </div>
+  </section>
+
+  <section id="pick" class="alt-bg" aria-labelledby="pickTitle">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="pickTitle"><span class="tag">本期精选</span>AI电影推荐片单：按情绪与时长筛选</h2>
+        <p>下面的片单由AI电影推荐模型基于近期观影情绪分布生成，支持关键词搜索与标签筛选。点击“有用”或“收藏”可以即时反馈，模型会据此微调下一次推荐权重。</p>
+      </div>
+
+      <div class="filter-panel">
+        <div class="search-row">
+          <label for="q" style="font-weight:700;font-size:.9rem;color:var(--ink-2)">搜索片单</label>
+          <input id="q" type="search" placeholder="输入片名、类型或情绪关键词，例如：治愈、悬疑、90分钟" autocomplete="off">
+          <button class="btn btn-ghost" type="button" id="clearFilter">重置筛选</button>
+        </div>
+        <div class="tags" role="group" aria-label="片单标签筛选">
+          <button class="chip" type="button" data-tag="全部" aria-pressed="true">全部</button>
+          <button class="chip" type="button" data-tag="治愈" aria-pressed="false">治愈</button>
+          <button class="chip" type="button" data-tag="悬疑" aria-pressed="false">悬疑</button>
+          <button class="chip" type="button" data-tag="科幻" aria-pressed="false">科幻</button>
+          <button class="chip" type="button" data-tag="动作" aria-pressed="false">动作</button>
+          <button class="chip" type="button" data-tag="动画" aria-pressed="false">动画</button>
+          <button class="chip" type="button" data-tag="冷门" aria-pressed="false">冷门</button>
+        </div>
+        <p class="result-note" id="resultNote" role="status" aria-live="polite">当前展示 <strong>6</strong> 部AI电影推荐结果。</p>
+      </div>
+
+      <div class="grid" id="cardGrid" style="margin-top:1.5rem">
+
+        <article class="card" data-tags="科幻 治愈" data-title="潮汐信号 科幻 治愈 127分钟">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=800&q=70" width="800" height="500" alt="潮汐信号剧照：主角在海边观测站等待来自深空的信号" loading="lazy">
+            <span class="badge">科幻 · 治愈</span>
+            <span class="score">AI评分 8.9</span>
+          </div>
+          <div class="card-body">
+            <h3>潮汐信号</h3>
+            <p>一名海洋观测员在废弃灯塔里收到周期性脉冲，剧情以缓慢释放悬念的方式展开。AI电影推荐模型判定它适合疲惫后想看“安静又让人安心”的夜晚。</p>
+            <div class="meta"><i>127 分钟</i><i>慢节奏</i><i>不剧透提示：结尾前 20 分钟情绪抬升</i></div>
+            <div class="card-actions">
+              <button class="act like" type="button" data-count="128" aria-pressed="false">▲ 有用 <span class="num">128</span></button>
+              <button class="act save" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="悬疑 冷门" data-title="第七号观影室 悬疑 冷门 104分钟">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=800&q=70" width="800" height="500" alt="第七号观影室剧照：昏暗走廊尽头的放映厅门牌" loading="lazy">
+            <span class="badge">悬疑 · 冷门</span>
+            <span class="score">AI评分 8.6</span>
+          </div>
+          <div class="card-body">
+            <h3>第七号观影室</h3>
+            <p>低成本密室悬疑，几乎全部场景发生在放映室内部。推理链条清晰，没有强行反转，是被AI电影推荐系统从低讨论度片库中打捞出的高完成度作品。</p>
+            <div class="meta"><i>104 分钟</i><i>高信息密度</i><i>适合两人共同观看</i></div>
+            <div class="card-actions">
+              <button class="act like" type="button" data-count="94" aria-pressed="false">▲ 有用 <span class="num">94</span></button>
+              <button class="act save" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="治愈 动画" data-title="云上邮差 治愈 动画 92分钟">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=800&q=70" width="800" height="500" alt="云上邮差动画画面：飞行邮差在云层间送出信件" loading="lazy">
+            <span class="badge">动画 · 治愈</span>
+            <span class="score">AI评分 9.1</span>
+          </div>
+          <div class="card-body">
+            <h3>云上邮差</h3>
+            <p>短篇幅手绘动画，讲述一名邮差在云层间为陌生人送信。画面干净、配乐克制，是AI电影推荐中复看率最高的“睡前片单”常驻条目。</p>
+            <div class="meta"><i>92 分钟</i><i>亲子可选</i><i>情绪值：平静</i></div>
+            <div class="card-actions">
+              <button class="act like" type="button" data-count="213" aria-pressed="false">▲ 有用 <span class="num">213</span></button>
+              <button class="act save" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="动作 科幻" data-title="逆风航线 动作 科幻 118分钟">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=800&q=70" width="800" height="500" alt="逆风航线剧照：飞行器掠过夜间城市上空的动作场面" loading="lazy">
+            <span class="badge">动作 · 科幻</span>
+            <span class="score">AI评分 8.4</span>
+          </div>
+          <div class="card-body">
+            <h3>逆风航线</h3>
+            <p>高空救援题材，动作段落调度扎实。AI电影推荐给出的提示是：前 15 分钟信息较密，建议关掉弹窗、专心看台词。</p>
+            <div class="meta"><i>118 分钟</i><i>快节奏</i><i>适合周末白天</i></div>
+            <div class="card-actions">
+              <button class="act like" type="button" data-count="76" aria-pressed="false">▲ 有用 <span class="num">76</span></button>
+              <button class="act save" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="悬疑 治愈" data-title="旧书店的第三排 悬疑 治愈 99分钟">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1505686994434-e3cc5abf1330?auto=format&fit=crop&w=800&q=70" width="800" height="500" alt="旧书店的第三排剧照：书店窄巷中书架上被翻开的旧相册" loading="lazy">
+            <span class="badge">悬疑 · 治愈</span>
+            <span class="score">AI评分 8.7</span>
+          </div>
+          <div class="card-body">
+            <h3>旧书店的第三排</h3>
+            <p>以一本失踪的旧相册串起两代人故事，悬疑只是引子，落点是温柔的和解。AI电影推荐把它放在“想被安慰又不想太直白”的位置。</p>
+            <div class="meta"><i>99 分钟</i><i>中慢节奏</i><i>台词优势明显</i></div>
+            <div class="card-actions">
+              <button class="act like" type="button" data-count="151" aria-pressed="false">▲ 有用 <span class="num">151</span></button>
+              <button class="act save" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="冷门 动作" data-title="沙丘维修工 冷门 动作 106分钟">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=800&q=70" width="800" height="500" alt="沙丘维修工剧照：沙地上锈色机械与修补工具的特写" loading="lazy">
+            <span class="badge">冷门 · 动作</span>
+            <span class="score">AI评分 8.2</span>
+          </div>
+          <div class="card-body">
+            <h3>沙丘维修工</h3>
+            <p>边境地区的小成本动作片，实拍感强。讨论度不高，但在AI电影推荐的动作类目里，用户看完后的正向反馈比例相当突出。</p>
+            <div class="meta"><i>106 分钟</i><i>实拍风格</i><i>画面偏冷调</i></div>
+            <div class="card-actions">
+              <button class="act like" type="button" data-count="58" aria-pressed="false">▲ 有用 <span class="num">58</span></button>
+              <button class="act save" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <p class="result-note" style="margin-top:1.2rem">
+        想看更多？<button class="linkish" type="button" id="shareBtn">复制本页链接</button>，把这份AI电影推荐片单发给一起看电影的人。
+      </p>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="howTitle">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="howTitle"><span class="tag">匹配逻辑</span>AI电影推荐是怎么“懂”你的</h2>
+        <p>好的AI电影推荐不是猜你喜欢，而是把你当下的约束条件说清楚：还剩多少时间、想看多沉重、要不要和家人一起看。系统把这些拆成可计算的信号，再做权重排序。</p>
+      </div>
+
+      <div class="reasons">
+        <div class="reason">
+          <div class="num">1</div>
+          <h3>情绪优先，类型其次</h3>
+          <p>用户选择“疲惫但想被治愈”时，系统会优先挑选情绪曲线平缓、结尾正向的影片，而不是简单按类型标签堆叠。AI电影推荐的核心判断，是先解决今晚的情绪需求，再考虑类型偏好。</p>
+        </div>
+        <div class="reason">
+          <div class="num">2</div>
+          <h3>时长作为硬约束</h3>
+          <p>工作日夜晚可支配时间通常不足两小时，系统会自动过滤超长影片，并在结果里标注节奏提示，避免出现“看了半小时就得暂停”的挫败感。这是AI电影推荐区别于通用榜单最实用的一点。</p>
+        </div>
+        <div class="reason">
+          <div class="num">3</div>
+          <h3>冷门片库补位</h3>
+          <p>热门榜单容易造成同质化，系统会从低讨论度片库中按完成度、表演稳定性和节奏一致性补位，给出热门之外的第二选择，让AI电影推荐既有熟悉度也有新鲜感。</p>
+        </div>
+        <div class="reason">
+          <div class="num">4</div>
+          <h3>不剧透的观影预期</h3>
+          <p>每条推荐附带的是信息量提示与情绪走向，而不是关键情节。用户据此决定“现在看还是留到周末”，AI电影推荐的解说文案统一经过剧透过滤。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="steps" class="alt-bg" aria-labelledby="stepsTitle">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="stepsTitle"><span class="tag">使用方式</span>三步拿到属于你的AI电影推荐</h2>
+        <p>不需要注册，也不需要长篇问卷。只要给出三个信号，AI电影推荐就会输出可直接执行的片单。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>说出此刻状态</h3>
+          <p>用一句话描述心情与剩余时间，例如“加班后，还有一小时四十分钟”。系统会把它转成情绪与时长参数。</p>
+        </div>
+        <div class="step">
+          <h3>圈定几部已看</h3>
+          <p>勾选两三部最近看过并喜欢的影片，AI电影推荐会据此校准类型权重，减少重复推荐同一类作品。</p>
+        </div>
+        <div class="step">
+          <h3>挑选并反馈</h3>
+          <p>在结果里点“有用”或“收藏”，反馈会立刻影响下一轮排序，使用越久，AI电影推荐越贴合你的口味。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="analysis" aria-labelledby="analysisTitle">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="analysisTitle"><span class="tag">AI影评解析</span>近期值得一看的选片笔记</h2>
+        <p>这些解析由AI电影推荐系统配合编辑复核产出，重点不在打分，而在讲清楚“这部片适合什么样的人、在什么样的时刻看”。</p>
+      </div>
+      <div class="articles">
+        <article class="article">
+          <time datetime="2026-12-18">2026 年 12 月 18 日</time>
+          <h3>为什么AI电影推荐更爱推荐“中段稳”的片子</h3>
+          <p>观影中断率最高的区间往往出现在影片前三分之一到中段。统计显示，中段节奏稳定的影片完成率明显更高，这也是AI电影推荐把节奏一致性权重提高的原因。</p>
+        </article>
+        <article class="article">
+          <time datetime="2026-12-11">2026 年 12 月 11 日</time>
+          <h3>家庭观影场景：AI电影推荐如何处理口味冲突</h3>
+          <p>当两位观众偏好差异较大时，系统会优先寻找“共同安全区”，即双方都能接受的最低门槛类型，再在叙事复杂度上做折中，减少开场十分钟就换片的尴尬。</p>
+        </article>
+        <article class="article">
+          <time datetime="2026-12-04">2026 年 12 月 4 日</time>
+          <h3>冷门片不等于沉闷：三类值得放进片单的作品</h3>
+          <p>讨论度低的影片里，有三类表现稳定：单一场景高密度叙事、实录风格的现实题材、以及篇幅克制的动画作品。AI电影推荐会定期从这三类中补充新条目。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="alt-bg" aria-labelledby="faqTitle">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="faqTitle"><span class="tag">常见问题</span>关于AI电影推荐，你可能想问</h2>
+        <p>下面是使用过程中被问得最多的几组问题，点击标题即可展开。</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>AI电影推荐的结果会每次都不一样吗？</summary>
+          <p>会有所变化。系统会根据你最近的点击、收藏与“有用”反馈微调权重，同时结合当天的时长与情绪输入重新排序，因此同一批候选池在不同条件下给出的顺序会不同。</p>
+        </details>
+        <details>
+          <summary>推荐结果里为什么看不到热门大片？</summary>
+          <p>热门影片会在相同分数下被主动降权，目的是避免片单同质化。如果你确实想看热门作品，可以在搜索框直接输入片名，AI电影推荐会照常返回条目与观影提示。</p>
+        </details>
+        <details>
+          <summary>AI影评解析会透露结局吗？</summary>
+          <p>不会。所有解析都经过剧透过滤，只描述情绪走向、节奏特点和信息密度，用于帮助你判断“现在适不适合看”，而不是替代观影本身。</p>
+        </details>
+        <details>
+          <summary>一个人看和多人看，推荐差别在哪？</summary>
+          <p>多人场景下，系统会优先选择争议度低、叙事清晰的作品，并适当回避需要专注解读的复杂结构；个人观看则可以放开认知门槛，去尝试节奏更慢或更冷门的片子。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="join" aria-labelledby="joinTitle">
+    <div class="container">
+      <div class="cta">
+        <h2 id="joinTitle">把你的片单反馈交给AI电影推荐</h2>
+        <p>每一次“有用”和“收藏”都会让下一轮推荐更准确。也可以复制本页链接分享给朋友，一起决定今晚看什么。</p>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="#pick">回到片单区</a>
+          <button class="btn btn-ghost" type="button" id="shareBtn2">复制分享链接</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>AI电影推荐</h3>
+        <p style="margin:0;color:#aeb7d3;font-size:.88rem">按情绪、时长与口味偏好生成片单，提供不剧透的观影预期提示。内容由AI电影推荐引擎生成并经编辑复核，持续更新。</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#pick">智能选片</a></li>
+          <li><a href="#how">匹配逻辑</a></li>
+          <li><a href="#analysis">AI影评解析</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>选片建议</h3>
+        <ul>
+          <li>工作日夜晚优先考虑90分钟以内</li>
+          <li>多人观影先确认共同安全区</li>
+          <li>冷门片库每周补充新条目</li>
+          <li>反馈越频繁，推荐越贴合</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 AI电影推荐 · 本站内容为观影决策参考</span>
+      <span>页面更新：2026 年 12 月 24 日</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://www.aifilmguide.cn/#website",
+      "url": "https://www.aifilmguide.cn/",
+      "name": "AI电影推荐",
+      "description": "AI电影推荐平台，依据情绪、时长与口味偏好生成智能片单，提供不剧透的AI影评解析。",
+      "inLanguage": "zh-CN",
+      "publisher": {"@id": "https://www.aifilmguide.cn/#org"}
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://www.aifilmguide.cn/#org",
+      "name": "AI电影推荐",
+      "url": "https://www.aifilmguide.cn/",
+      "logo": "https://www.aifilmguide.cn/logo.png"
+    },
+    {
+      "@type": "WebPage",
+      "url": "https://www.aifilmguide.cn/",
+      "name": "AI电影推荐_智能片单解析_AI影评与选片指南",
+      "description": "AI电影推荐：按情绪与时长匹配影片，附AI影评解析与避雷提示。",
+      "isPartOf": {"@id": "https://www.aifilmguide.cn/#website"},
+      "dateModified": "2026-12-24"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "AI电影推荐的结果会每次都不一样吗？",
+          "acceptedAnswer": {"@type": "Answer", "text": "会有所变化。系统会根据近期的点击、收藏与有用反馈微调权重，并结合当天的时长与情绪输入重新排序。"}
+        },
+        {
+          "@type": "Question",
+          "name": "推荐结果里为什么看不到热门大片？",
+          "acceptedAnswer": {"@type": "Answer", "text": "热门影片在相同分数下会被主动降权以避免同质化，也可在搜索框直接输入片名查询。"}
+        },
+        {
+          "@type": "Question",
+          "name": "AI影评解析会透露结局吗？",
+          "acceptedAnswer": {"@type": "Answer", "text": "不会。解析只描述情绪走向、节奏与信息密度，不包含关键情节。"}
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  var burger = document.getElementById('burger');
+  var nav = document.getElementById('primaryNav');
+  burger.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.textContent = open ? '✕' : '☰';
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      nav.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+      burger.textContent = '☰';
+    }
+  });
+
+  /* toast */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* filter */
+  var grid = document.getElementById('cardGrid');
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.card'));
+  var note = document.getElementById('resultNote');
+  var q = document.getElementById('q');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var currentTag = '全部';
+
+  function applyFilter(){
+    var kw = q.value.trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var tags = (card.getAttribute('data-tags') || '');
+      var text = ((card.getAttribute('data-title') || '') + ' ' + card.textContent).toLowerCase();
+      var tagOk = (currentTag === '全部') || tags.indexOf(currentTag) !== -1;
+      var kwOk = !kw || text.indexOf(kw) !== -1;
+      var ok = tagOk && kwOk;
+      card.style.display = ok ? '' : 'none';
+      if(ok) shown++;
+    });
+    var old = grid.querySelector('.empty');
+    if(old) old.remove();
+    if(shown === 0){
+      var div = document.createElement('div');
+      div.className = 'empty';
+      div.innerHTML = '没有匹配到影片。试试更宽泛的关键词，或点击上方的“重置筛选”。AI电影推荐会在片库更新后自动补入新条目。';
+      grid.appendChild(div);
+    }
+    note.innerHTML = '当前展示 <strong>' + shown + '</strong> 部AI电影推荐结果' +
+      (kw ? '（关键词：' + q.value.trim().replace(/</g,'&lt;') + '）' : '') + '。';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      currentTag = chip.getAttribute('data-tag');
+      applyFilter();
+    });
+  });
+  q.addEventListener('input', applyFilter);
+  document.getElementById('clearFilter').addEventListener('click', function(){
+    q.value = '';
+    currentTag = '全部';
+    chips.forEach(function(c){
+      c.setAttribute('aria-pressed', c.getAttribute('data-tag') === '全部' ? 'true' : 'false');
+    });
+    applyFilter();
+  });
+
+  /* like & save */
+  grid.addEventListener('click', function(e){
+    var btn = e.target.closest('.act');
+    if(!btn) return;
+    if(btn.classList.contains('like')){
+      var num = btn.querySelector('.num');
+      var pressed = btn.getAttribute('aria-pressed') === 'true';
+      var base = parseInt(btn.getAttribute('data-count'), 10);
+      btn.setAttribute('aria-pressed', pressed ? 'false' : 'true');
+      num.textContent = pressed ? base : base + 1;
+      btn.classList.toggle('liked', !pressed);
+      btn.firstChild.textContent = pressed ? '▲ 有用 ' : '▲ 已标记 ';
+      showToast(pressed ? '已取消标记，AI电影推荐权重保持不变' : '反馈已记录，AI电影推荐将微调排序');
+    } else if(btn.classList.contains('save')){
+      var saved = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', saved ? 'false' : 'true');
+      btn.classList.toggle('saved', !saved);
+      btn.textContent = saved ? '☆ 收藏' : '★ 已收藏';
+      showToast(saved ? '已移出收藏' : '已加入收藏，可在下次AI电影推荐中优先展示');
+    }
+  });
+
+  /* copy link */
+  function copyLink(){
+    var url = location.href.split('#')[0];
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制，快去分享这份AI电影推荐片单');
+      }).catch(function(){
+        fallbackCopy(url);
+      });
+    } else {
+      fallbackCopy(url);
+    }
+  }
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); showToast('链接已复制，快去分享这份AI电影推荐片单'); }
+    catch(err){ showToast('复制失败，请手动复制地址栏链接'); }
+    document.body.removeChild(ta);
+  }
+  document.getElementById('shareBtn').addEventListener('click', copyLink);
+  document.getElementById('shareBtn2').addEventListener('click', copyLink);
+
+  /* nav active on scroll */
+  var sections = ['pick','how','analysis','faq','join'].map(function(id){ return document.getElementById(id); }).filter(Boolean);
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          navLinks.forEach(function(a){
+            a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id);
+          });
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(s){ io.observe(s); });
+  }
+
+  /* back to top */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 400) toTop.classList.add('show');
+    else toTop.classList.remove('show');
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
